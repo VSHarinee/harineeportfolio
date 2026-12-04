@@ -127,7 +127,7 @@ const ADDITIONAL_FLUTTER_PROJECTS = [
       'Built a mobile application connecting farmers with potential vendors.',
       'Worked on the farmer dashboard screen and the farmer-side features of the application.'
     ],
-    tech: ['Flutter'],
+    tech: ['Flutter','Firebase Auth', 'Firestore Database'],
     repos: [{ label: 'GitHub Repo', url: 'https://github.com/VSHarinee/sdflutterfarmer-master' }]
   },
   {
@@ -139,7 +139,7 @@ const ADDITIONAL_FLUTTER_PROJECTS = [
       'Implemented user login along with flows to save and browse contacts.',
       'Added favorite people support with a clean, polished UI for viewing contacts.'
     ],
-    tech: ['Flutter'],
+    tech: ['Flutter','Firebase Auth', 'Firestore Database'],
     repos: [{ label: 'GitHub Repo', url: 'https://github.com/VSHarinee/contactmanage' }]
   },
   {
@@ -153,7 +153,7 @@ const ADDITIONAL_FLUTTER_PROJECTS = [
       'Supported hierarchical approval steps for closing memos.',
       'Recognized as a best performer during Apathon 2025 and offered an internship at ZAdroit IT Solutions.'
     ],
-    tech: ['Flutter'],
+    tech: ['Flutter','Firebase Auth', 'Firestore Database'],
     repos: [{ label: 'GitHub Repo', url: 'https://github.com/VSHarinee/memotracker' }]
   },
   {
@@ -189,7 +189,7 @@ const FlutterPortfolio = ({ projects = [], skills = {}, onBackToGeneral }) => {
     ...(skills['Frontend & Mobile'] || []).filter((s) => s === 'Flutter'),
     ...(skills['Databases'] || []).filter((s) => s === 'Firebase'),
     ...(skills['Testing & Developer Tools'] || []).filter((s) =>
-      ['Android Studio', 'Git', 'Postman', 'Linux / WSL'].includes(s)
+      ['Android Studio', 'Git','GitHub', 'Postman'].includes(s)
     )
   ];
 
