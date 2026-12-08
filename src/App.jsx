@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useRef } from 'react';
-import FlutterPortfolio from './FlutterPortfolio';
 import {
   Mail,
   MapPin,
@@ -189,7 +188,6 @@ const SectionHeading = ({ eyebrow, eyebrowColor = 'text-rose-400', title }) => (
 );
 
 const Portfolio = () => {
-  const [activeTab, setActiveTab] = useState('general');
   const [activeSection, setActiveSection] = useState('home');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -377,26 +375,7 @@ const Portfolio = () => {
     }
   ];
 
-  const switchTab = (tab) => {
-    setActiveTab(tab);
-    setIsMenuOpen(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
   const scrollToSection = (sectionId) => {
-    if (activeTab !== 'general') {
-      setActiveTab('general');
-      setIsMenuOpen(false);
-      requestAnimationFrame(() => {
-        const element = document.getElementById(sectionId);
-        if (element) {
-          element.scrollIntoView({ behavior: 'smooth' });
-          setActiveSection(sectionId);
-        }
-      });
-      return;
-    }
-
     const element = document.getElementById(sectionId);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
@@ -438,10 +417,7 @@ const Portfolio = () => {
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center gap-4">
               <button
-                onClick={() => {
-                  setActiveTab('general');
-                  scrollToSection('home');
-                }}
+                onClick={() => scrollToSection('home')}
                 className="flex items-center gap-2.5 font-display text-base font-bold tracking-wide text-white hover:text-rose-400 transition-colors"
                 aria-label="Go to top"
               >
@@ -451,37 +427,6 @@ const Portfolio = () => {
                 </span>
                 <span>Harinee V S</span>
               </button>
-
-              <div
-                role="tablist"
-                aria-label="Portfolio tabs"
-                className="inline-flex items-center rounded-xl bg-[#0c0d14] border border-zinc-800 p-1"
-              >
-                <button
-                  role="tab"
-                  aria-selected={activeTab === 'general'}
-                  onClick={() => switchTab('general')}
-                  className={`px-3 py-1 rounded-lg text-xs font-medium transition-all ${
-                    activeTab === 'general'
-                      ? 'bg-gradient-to-r from-rose-600/30 to-blue-600/30 text-white border border-rose-500/40'
-                      : 'text-zinc-400 hover:text-white'
-                  }`}
-                >
-                  General
-                </button>
-                <button
-                  role="tab"
-                  aria-selected={activeTab === 'flutter'}
-                  onClick={() => switchTab('flutter')}
-                  className={`px-3 py-1 rounded-lg text-xs font-medium transition-all ${
-                    activeTab === 'flutter'
-                      ? 'bg-gradient-to-r from-rose-600/30 to-blue-600/30 text-white border border-blue-500/40'
-                      : 'text-zinc-400 hover:text-white'
-                  }`}
-                >
-                  Flutter
-                </button>
-              </div>
             </div>
 
             <div className="hidden md:flex items-center gap-7">
@@ -490,11 +435,11 @@ const Portfolio = () => {
                   key={item}
                   onClick={() => scrollToSection(item)}
                   className={`capitalize text-sm font-medium transition-all relative py-1 ${
-                    activeTab === 'general' && activeSection === item ? 'text-white' : 'text-zinc-400 hover:text-white'
+                    activeSection === item ? 'text-white' : 'text-zinc-400 hover:text-white'
                   }`}
                 >
                   {item}
-                  {activeTab === 'general' && activeSection === item && (
+                  {activeSection === item && (
                     <span className="absolute left-0 right-0 -bottom-0.5 h-0.5 bg-gradient-to-r from-rose-500 to-blue-500 rounded-full" />
                   )}
                 </button>
@@ -514,28 +459,6 @@ const Portfolio = () => {
         {isMenuOpen && (
           <div className="md:hidden bg-[#0b0b12]/95 backdrop-blur-xl border-b border-zinc-800">
             <div className="px-4 py-3 space-y-1">
-              <div className="grid grid-cols-2 gap-2 pb-2 mb-2 border-b border-zinc-800/80">
-                <button
-                  onClick={() => switchTab('general')}
-                  className={`px-3 py-2 rounded-lg text-xs font-medium text-center ${
-                    activeTab === 'general'
-                      ? 'bg-gradient-to-r from-rose-600/30 to-blue-600/30 text-white border border-rose-500/40'
-                      : 'bg-[#11131f] text-zinc-400'
-                  }`}
-                >
-                  General
-                </button>
-                <button
-                  onClick={() => switchTab('flutter')}
-                  className={`px-3 py-2 rounded-lg text-xs font-medium text-center ${
-                    activeTab === 'flutter'
-                      ? 'bg-gradient-to-r from-rose-600/30 to-blue-600/30 text-white border border-blue-500/40'
-                      : 'bg-[#11131f] text-zinc-400'
-                  }`}
-                >
-                  Flutter
-                </button>
-              </div>
               {navItems.map((item) => (
                 <button
                   key={item}
@@ -550,346 +473,336 @@ const Portfolio = () => {
         )}
       </nav>
 
-      {activeTab === 'flutter' ? (
-        <FlutterPortfolio
-          projects={projects}
-          skills={skills}
-          onBackToGeneral={() => switchTab('general')}
-        />
-      ) : (
-        <>
-          {/* Hero */}
-          <section id="home" className="relative z-10 px-4 sm:px-6 lg:px-8 pt-24 pb-8 sm:pt-28 sm:pb-10">
-            <div className="grid-bg pointer-events-none absolute inset-0 -z-10" />
-            <div className="max-w-6xl mx-auto w-full grid lg:grid-cols-12 gap-8 items-center">
-              <div className="lg:col-span-7 space-y-5">
-                <div className="hero-in inline-flex items-center gap-2 rounded-full bg-emerald-500/10 border border-emerald-500/30 px-3.5 py-1.5 text-xs font-medium text-emerald-300">
-                  <span className="relative flex h-2 w-2">
-                    <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-70 animate-ping" />
-                    <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-                  </span>
-                  Open to software engineering roles
-                </div>
+      {/* Hero */}
+      <section id="home" className="relative z-10 px-4 sm:px-6 lg:px-8 pt-24 pb-8 sm:pt-28 sm:pb-10">
+        <div className="grid-bg pointer-events-none absolute inset-0 -z-10" />
+        <div className="max-w-6xl mx-auto w-full grid lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-7 space-y-5">
+            <div className="hero-in inline-flex items-center gap-2 rounded-full bg-emerald-500/10 border border-emerald-500/30 px-3.5 py-1.5 text-xs font-medium text-emerald-300">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-70 animate-ping" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+              </span>
+              Open to software engineering roles
+            </div>
 
-                <div className="hero-in" style={{ animationDelay: '70ms' }}>
-                  <div className="inline-flex items-center gap-2 mb-2.5 min-h-[24px]">
-                    <Terminal size={15} className="text-blue-400 flex-shrink-0" />
-                    <TypewriterRotator phrases={rotatingPhrases} />
-                  </div>
-                  <h1 className="font-display text-5xl sm:text-7xl font-bold leading-[1.03] min-h-[1.08em]">
-                    <TypewriterText
-                      text="Harinee V S"
-                      speed={80}
-                      className="bg-gradient-to-r from-white via-rose-200 to-blue-400 bg-clip-text text-transparent"
-                      cursorClassName="bg-blue-400"
-                    />
-                  </h1>
-                </div>
+            <div className="hero-in" style={{ animationDelay: '70ms' }}>
+              <div className="inline-flex items-center gap-2 mb-2.5 min-h-[24px]">
+                <Terminal size={15} className="text-blue-400 flex-shrink-0" />
+                <TypewriterRotator phrases={rotatingPhrases} />
+              </div>
+              <h1 className="font-display text-5xl sm:text-7xl font-bold leading-[1.03] min-h-[1.08em]">
+                <TypewriterText
+                  text="Harinee V S"
+                  speed={80}
+                  className="bg-gradient-to-r from-white via-rose-200 to-blue-400 bg-clip-text text-transparent"
+                  cursorClassName="bg-blue-400"
+                />
+              </h1>
+            </div>
 
-                <p
-                  className="hero-in text-base sm:text-lg text-zinc-300 max-w-2xl leading-relaxed"
-                  style={{ animationDelay: '140ms' }}
-                >
-                  Software engineer building end-to-end applications, intelligent APIs, mobile apps, and cloud-backed
-                  systems. Turning complex ideas into fast, reliable products—from NLP pipelines and IoT hardware to
-                  full-stack web and mobile apps.
-                </p>
+            <p
+              className="hero-in text-base sm:text-lg text-zinc-300 max-w-2xl leading-relaxed"
+              style={{ animationDelay: '140ms' }}
+            >
+              Software engineer building end-to-end applications, intelligent APIs, mobile apps, and cloud-backed
+              systems. Turning complex ideas into fast, reliable products—from NLP pipelines and IoT hardware to
+              full-stack web and mobile apps.
+            </p>
 
-                <div className="hero-in flex flex-wrap items-center gap-3 pt-1" style={{ animationDelay: '210ms' }}>
-                  <button
-                    onClick={() => scrollToSection('projects')}
-                    className="inline-flex items-center gap-2 bg-gradient-to-r from-rose-600 to-blue-600 hover:from-rose-500 hover:to-blue-500 text-white font-semibold px-6 py-3 rounded-xl shadow-lg shadow-rose-600/25 hover:-translate-y-0.5 transition-all text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
-                  >
-                    View projects
-                    <ArrowUpRight size={18} />
-                  </button>
+            <div className="hero-in flex flex-wrap items-center gap-3 pt-1" style={{ animationDelay: '210ms' }}>
+              <button
+                onClick={() => scrollToSection('projects')}
+                className="inline-flex items-center gap-2 bg-gradient-to-r from-rose-600 to-blue-600 hover:from-rose-500 hover:to-blue-500 text-white font-semibold px-6 py-3 rounded-xl shadow-lg shadow-rose-600/25 hover:-translate-y-0.5 transition-all text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+              >
+                View projects
+                <ArrowUpRight size={18} />
+              </button>
 
-                  <a
-                    href="https://www.linkedin.com/in/vsharinee"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 bg-zinc-900/90 border border-blue-500/30 text-zinc-100 px-4 py-3 rounded-xl hover:border-blue-400 hover:bg-blue-500/10 hover:-translate-y-0.5 transition-all text-sm"
-                  >
-                    <LinkedInIcon size={17} />
-                    LinkedIn
-                  </a>
+              <a
+                href="https://www.linkedin.com/in/vsharinee"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 bg-zinc-900/90 border border-blue-500/30 text-zinc-100 px-4 py-3 rounded-xl hover:border-blue-400 hover:bg-blue-500/10 hover:-translate-y-0.5 transition-all text-sm"
+              >
+                <LinkedInIcon size={17} />
+                LinkedIn
+              </a>
 
-                  <a
-                    href="https://github.com/VSHarinee"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 bg-zinc-900/90 border border-rose-500/30 text-zinc-100 px-4 py-3 rounded-xl hover:border-rose-400 hover:bg-rose-500/10 hover:-translate-y-0.5 transition-all text-sm"
-                  >
-                    <GitHubIcon size={17} />
-                    GitHub
-                  </a>
+              <a
+                href="https://github.com/VSHarinee"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 bg-zinc-900/90 border border-rose-500/30 text-zinc-100 px-4 py-3 rounded-xl hover:border-rose-400 hover:bg-rose-500/10 hover:-translate-y-0.5 transition-all text-sm"
+              >
+                <GitHubIcon size={17} />
+                GitHub
+              </a>
 
-                  <a
-                    href="https://leetcode.com/Harinee_V_S"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 bg-zinc-900/90 border border-zinc-700 text-zinc-100 px-4 py-3 rounded-xl hover:border-blue-400 hover:-translate-y-0.5 transition-all text-sm"
-                  >
-                    <Code size={17} />
-                    LeetCode
-                  </a>
-                </div>
+              <a
+                href="https://leetcode.com/Harinee_V_S"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 bg-zinc-900/90 border border-zinc-700 text-zinc-100 px-4 py-3 rounded-xl hover:border-blue-400 hover:-translate-y-0.5 transition-all text-sm"
+              >
+                <Code size={17} />
+                LeetCode
+              </a>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5 hero-in" style={{ animationDelay: '280ms' }}>
+            <div className="bg-[#0c0d14]/90 border border-zinc-800 hover:border-rose-500/40 rounded-2xl p-6 space-y-5 shadow-2xl transition-all duration-300">
+              <div className="flex items-center justify-between border-b border-zinc-800 pb-4">
+                <span className="font-mono text-xs tracking-wider text-blue-400">Highlights</span>
+                <span className="text-xs font-medium px-3 py-1 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/35">
+                  ICCISS 2026 Best Paper
+                </span>
               </div>
 
-              <div className="lg:col-span-5 hero-in" style={{ animationDelay: '280ms' }}>
-                <div className="bg-[#0c0d14]/90 border border-zinc-800 hover:border-rose-500/40 rounded-2xl p-6 space-y-5 shadow-2xl transition-all duration-300">
-                  <div className="flex items-center justify-between border-b border-zinc-800 pb-4">
-                    <span className="font-mono text-xs tracking-wider text-blue-400">Highlights</span>
-                    <span className="text-xs font-medium px-3 py-1 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/35">
-                      ICCISS 2026 Best Paper
-                    </span>
+              <div className="grid grid-cols-2 gap-3.5">
+                {keyMetrics.map((m) => (
+                  <div
+                    key={m.label}
+                    className={`bg-[#11131f] border border-zinc-800/90 ${m.border} rounded-xl p-4 hover:-translate-y-1 transition-all duration-200`}
+                  >
+                    <p className={`text-2xl font-bold font-display ${m.color}`}>{m.value}</p>
+                    <p className="text-xs text-zinc-400 mt-1">{m.label}</p>
                   </div>
+                ))}
+              </div>
 
-                  <div className="grid grid-cols-2 gap-3.5">
-                    {keyMetrics.map((m) => (
-                      <div
-                        key={m.label}
-                        className={`bg-[#11131f] border border-zinc-800/90 ${m.border} rounded-xl p-4 hover:-translate-y-1 transition-all duration-200`}
+              <div className="flex items-center gap-2 text-xs text-zinc-400 pt-1">
+                <MapPin size={14} className="text-rose-400" />
+                <span>Salem, Tamil Nadu, India</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* About */}
+      <section id="about" className="relative z-10 pt-8 pb-12 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto">
+          <SectionHeading eyebrow="About" title="Building practical, scalable systems" />
+
+          <ScrollReveal>
+            <p className="text-zinc-300 text-base sm:text-lg leading-relaxed max-w-3xl">
+              I care about building software that holds up in the real world—whether that&apos;s a mobile app, a
+              backend API, or an IoT prototype. My internships at ZAdroit IT Solutions and Infosys Springboard taught
+              me how to ship fast without cutting corners on code quality.
+            </p>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* Skills */}
+      <section id="skills" className="relative z-10 py-12 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto">
+          <SectionHeading eyebrow="Capabilities" eyebrowColor="text-blue-400" title="Technical skills" />
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {Object.entries(skills).map(([category, skillList], idx) => (
+              <ScrollReveal key={category} delay={idx * 60}>
+                <div className="bg-[#0c0d14] p-5 rounded-2xl border border-zinc-800 hover:border-blue-500/45 hover:-translate-y-1 transition-all duration-300 h-full">
+                  <h3 className="font-display text-sm font-semibold text-rose-400 mb-4">{category}</h3>
+                  <div className="flex flex-wrap gap-2">
+                    {skillList.map((skill) => (
+                      <span
+                        key={skill}
+                        className="bg-[#131624] border border-zinc-800 hover:border-blue-400/50 hover:text-blue-200 px-3 py-1 rounded-lg text-xs text-zinc-200 transition-colors"
                       >
-                        <p className={`text-2xl font-bold font-display ${m.color}`}>{m.value}</p>
-                        <p className="text-xs text-zinc-400 mt-1">{m.label}</p>
-                      </div>
+                        {skill}
+                      </span>
                     ))}
                   </div>
-
-                  <div className="flex items-center gap-2 text-xs text-zinc-400 pt-1">
-                    <MapPin size={14} className="text-rose-400" />
-                    <span>Salem, Tamil Nadu, India</span>
-                  </div>
                 </div>
-              </div>
-            </div>
-          </section>
-
-          {/* About */}
-          <section id="about" className="relative z-10 pt-8 pb-12 px-4 sm:px-6 lg:px-8">
-            <div className="max-w-6xl mx-auto">
-              <SectionHeading eyebrow="About" title="Building practical, scalable systems" />
-
-              <ScrollReveal>
-                <p className="text-zinc-300 text-base sm:text-lg leading-relaxed max-w-3xl">
-                  I care about building software that holds up in the real world—whether that&apos;s a mobile app, a
-                  backend API, or an IoT prototype. My internships at ZAdroit IT Solutions and Infosys Springboard taught
-                  me how to ship fast without cutting corners on code quality.
-                </p>
               </ScrollReveal>
-            </div>
-          </section>
+            ))}
+          </div>
+        </div>
+      </section>
 
-          {/* Skills */}
-          <section id="skills" className="relative z-10 py-12 px-4 sm:px-6 lg:px-8">
-            <div className="max-w-6xl mx-auto">
-              <SectionHeading eyebrow="Capabilities" eyebrowColor="text-blue-400" title="Technical skills" />
+      {/* Projects (2x2 Grid) */}
+      <section id="projects" className="relative z-10 py-12 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto">
+          <SectionHeading eyebrow="Projects" title="Featured projects" />
 
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-                {Object.entries(skills).map(([category, skillList], idx) => (
-                  <ScrollReveal key={category} delay={idx * 60}>
-                    <div className="bg-[#0c0d14] p-5 rounded-2xl border border-zinc-800 hover:border-blue-500/45 hover:-translate-y-1 transition-all duration-300 h-full">
-                      <h3 className="font-display text-sm font-semibold text-rose-400 mb-4">{category}</h3>
-                      <div className="flex flex-wrap gap-2">
-                        {skillList.map((skill) => (
-                          <span
-                            key={skill}
-                            className="bg-[#131624] border border-zinc-800 hover:border-blue-400/50 hover:text-blue-200 px-3 py-1 rounded-lg text-xs text-zinc-200 transition-colors"
-                          >
-                            {skill}
+          <div className="grid md:grid-cols-2 gap-5">
+            {projects.map((project, index) => (
+              <ScrollReveal key={project.title} delay={index * 70} className="h-full">
+                <div className="bg-[#0c0d14] rounded-2xl border border-zinc-800 hover:border-rose-500/50 hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between h-full shadow-xl">
+                  <div>
+                    <div className="p-6 border-b border-zinc-800/90">
+                      <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                        <span className="text-xs font-mono text-zinc-400">{project.period}</span>
+                        {project.badge && (
+                          <span className="bg-gradient-to-r from-rose-500/15 to-blue-500/15 text-blue-300 border border-blue-500/35 px-3 py-0.5 rounded-full text-xs font-medium">
+                            {project.badge}
                           </span>
-                        ))}
+                        )}
                       </div>
+                      <h3 className="font-display text-xl sm:text-2xl font-bold text-white mb-1">{project.title}</h3>
+                      <p className="text-rose-400 text-sm font-medium">{project.role}</p>
                     </div>
-                  </ScrollReveal>
-                ))}
-              </div>
-            </div>
-          </section>
 
-          {/* Projects (2x2 Grid) */}
-          <section id="projects" className="relative z-10 py-12 px-4 sm:px-6 lg:px-8">
-            <div className="max-w-6xl mx-auto">
-              <SectionHeading eyebrow="Projects" title="Featured projects" />
-
-              <div className="grid md:grid-cols-2 gap-5">
-                {projects.map((project, index) => (
-                  <ScrollReveal key={project.title} delay={index * 70} className="h-full">
-                    <div className="bg-[#0c0d14] rounded-2xl border border-zinc-800 hover:border-rose-500/50 hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between h-full shadow-xl">
-                      <div>
-                        <div className="p-6 border-b border-zinc-800/90">
-                          <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                            <span className="text-xs font-mono text-zinc-400">{project.period}</span>
-                            {project.badge && (
-                              <span className="bg-gradient-to-r from-rose-500/15 to-blue-500/15 text-blue-300 border border-blue-500/35 px-3 py-0.5 rounded-full text-xs font-medium">
-                                {project.badge}
-                              </span>
-                            )}
-                          </div>
-                          <h3 className="font-display text-xl sm:text-2xl font-bold text-white mb-1">{project.title}</h3>
-                          <p className="text-rose-400 text-sm font-medium">{project.role}</p>
-                        </div>
-
-                        <div className="p-6">
-                          <ul className="space-y-3 text-zinc-300 text-sm leading-relaxed">
-                            {project.highlights.map((item, idx) => (
-                              <li key={idx} className="flex items-start gap-2.5">
-                                <CheckCircle2 size={16} className="text-blue-400 mt-0.5 flex-shrink-0" />
-                                <span>{item}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      </div>
-
-                      <div className="px-6 pb-6 pt-2 space-y-4">
-                        <div className="flex flex-wrap gap-2">
-                          {project.tech.map((tech) => (
-                            <span
-                              key={tech}
-                              className="bg-[#131624] border border-zinc-800 px-2.5 py-1 rounded-md text-xs text-zinc-200 font-mono"
-                            >
-                              {tech}
-                            </span>
-                          ))}
-                        </div>
-
-                        <div className="flex flex-wrap items-center gap-2.5 pt-3 border-t border-zinc-800/70">
-                          {project.repos &&
-                            project.repos.map((repo) => (
-                              <a
-                                key={repo.url}
-                                href={repo.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5 text-xs font-medium bg-gradient-to-r from-rose-600/20 to-blue-600/20 hover:from-rose-600/35 hover:to-blue-600/35 border border-rose-500/40 text-white px-3 py-1.5 rounded-lg transition-all"
-                              >
-                                <GitHubIcon size={14} />
-                                <span>{repo.label}</span>
-                                <ArrowUpRight size={13} className="text-blue-400" />
-                              </a>
-                            ))}
-
-                          {project.isPrivate && (
-                            <span className="inline-flex items-center gap-1.5 text-xs font-medium bg-zinc-900 border border-zinc-700/90 text-zinc-400 px-3 py-1.5 rounded-lg">
-                              <Lock size={13} className="text-rose-400" />
-                              <span>Private repo</span>
-                            </span>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-                  </ScrollReveal>
-                ))}
-              </div>
-            </div>
-          </section>
-
-          {/* Experience & Education */}
-          <section id="experience" className="relative z-10 py-12 px-4 sm:px-6 lg:px-8">
-            <div className="max-w-6xl mx-auto">
-              <SectionHeading eyebrow="Experience" eyebrowColor="text-blue-400" title="Work experience" />
-
-              <div className="space-y-4">
-                {experience.map((exp, index) => (
-                  <ScrollReveal key={exp.company} delay={index * 80}>
-                    <div className="bg-[#0c0d14] p-6 rounded-2xl border border-zinc-800 hover:border-blue-500/45 transition-all duration-300">
-                      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 mb-4">
-                        <div className="flex items-start gap-3">
-                          <div className="hidden sm:flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-rose-500/20 to-blue-500/20 border border-zinc-700">
-                            <Briefcase size={18} className="text-blue-300" />
-                          </div>
-                          <div>
-                            <h3 className="font-display text-xl sm:text-2xl font-bold text-white">{exp.title}</h3>
-                            <p className="text-rose-400 font-semibold text-sm sm:text-base">{exp.company}</p>
-                          </div>
-                        </div>
-                        <div className="flex items-center gap-2 text-xs font-mono text-zinc-400">
-                          <span className="bg-blue-500/10 border border-blue-500/30 px-3 py-1 rounded-full text-blue-300">
-                            {exp.type}
-                          </span>
-                          <span>{exp.period}</span>
-                        </div>
-                      </div>
-                      <ul className="space-y-2.5 text-zinc-300 text-sm sm:text-base leading-relaxed">
-                        {exp.bullets.map((bullet, idx) => (
-                          <li key={idx} className="flex items-start gap-2">
-                            <ChevronRight size={18} className="text-rose-400 mt-0.5 flex-shrink-0" />
-                            <span>{bullet}</span>
+                    <div className="p-6">
+                      <ul className="space-y-3 text-zinc-300 text-sm leading-relaxed">
+                        {project.highlights.map((item, idx) => (
+                          <li key={idx} className="flex items-start gap-2.5">
+                            <CheckCircle2 size={16} className="text-blue-400 mt-0.5 flex-shrink-0" />
+                            <span>{item}</span>
                           </li>
                         ))}
                       </ul>
-                      {exp.repo && (
-                        <div className="mt-4 pt-3 border-t border-zinc-800/70">
+                    </div>
+                  </div>
+
+                  <div className="px-6 pb-6 pt-2 space-y-4">
+                    <div className="flex flex-wrap gap-2">
+                      {project.tech.map((tech) => (
+                        <span
+                          key={tech}
+                          className="bg-[#131624] border border-zinc-800 px-2.5 py-1 rounded-md text-xs text-zinc-200 font-mono"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2.5 pt-3 border-t border-zinc-800/70">
+                      {project.repos &&
+                        project.repos.map((repo) => (
                           <a
-                            href={exp.repo.url}
+                            key={repo.url}
+                            href={repo.url}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 text-xs font-medium bg-gradient-to-r from-rose-600/20 to-blue-600/20 hover:from-rose-600/35 hover:to-blue-600/35 border border-rose-500/40 text-white px-3 py-1.5 rounded-lg transition-all"
                           >
                             <GitHubIcon size={14} />
-                            <span>{exp.repo.label}</span>
+                            <span>{repo.label}</span>
                             <ArrowUpRight size={13} className="text-blue-400" />
                           </a>
-                        </div>
+                        ))}
+
+                      {project.isPrivate && (
+                        <span className="inline-flex items-center gap-1.5 text-xs font-medium bg-zinc-900 border border-zinc-700/90 text-zinc-400 px-3 py-1.5 rounded-lg">
+                          <Lock size={13} className="text-rose-400" />
+                          <span>Private repo</span>
+                        </span>
                       )}
                     </div>
-                  </ScrollReveal>
-                ))}
-              </div>
+                  </div>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
+      </section>
 
-              {/* Education */}
-              <div className="mt-10">
-                <ScrollReveal>
-                  <div className="flex items-center gap-2.5 mb-5">
-                    <GraduationCap className="text-blue-400" size={26} />
-                    <h2 className="font-display text-2xl sm:text-3xl font-bold text-white">Education</h2>
+      {/* Experience & Education */}
+      <section id="experience" className="relative z-10 py-12 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto">
+          <SectionHeading eyebrow="Experience" eyebrowColor="text-blue-400" title="Work experience" />
+
+          <div className="space-y-4">
+            {experience.map((exp, index) => (
+              <ScrollReveal key={exp.company} delay={index * 80}>
+                <div className="bg-[#0c0d14] p-6 rounded-2xl border border-zinc-800 hover:border-blue-500/45 transition-all duration-300">
+                  <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 mb-4">
+                    <div className="flex items-start gap-3">
+                      <div className="hidden sm:flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-rose-500/20 to-blue-500/20 border border-zinc-700">
+                        <Briefcase size={18} className="text-blue-300" />
+                      </div>
+                      <div>
+                        <h3 className="font-display text-xl sm:text-2xl font-bold text-white">{exp.title}</h3>
+                        <p className="text-rose-400 font-semibold text-sm sm:text-base">{exp.company}</p>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2 text-xs font-mono text-zinc-400">
+                      <span className="bg-blue-500/10 border border-blue-500/30 px-3 py-1 rounded-full text-blue-300">
+                        {exp.type}
+                      </span>
+                      <span>{exp.period}</span>
+                    </div>
+                  </div>
+                  <ul className="space-y-2.5 text-zinc-300 text-sm sm:text-base leading-relaxed">
+                    {exp.bullets.map((bullet, idx) => (
+                      <li key={idx} className="flex items-start gap-2">
+                        <ChevronRight size={18} className="text-rose-400 mt-0.5 flex-shrink-0" />
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  {exp.repo && (
+                    <div className="mt-4 pt-3 border-t border-zinc-800/70">
+                      <a
+                        href={exp.repo.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs font-medium bg-gradient-to-r from-rose-600/20 to-blue-600/20 hover:from-rose-600/35 hover:to-blue-600/35 border border-rose-500/40 text-white px-3 py-1.5 rounded-lg transition-all"
+                      >
+                        <GitHubIcon size={14} />
+                        <span>{exp.repo.label}</span>
+                        <ArrowUpRight size={13} className="text-blue-400" />
+                      </a>
+                    </div>
+                  )}
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+
+          {/* Education */}
+          <div className="mt-10">
+            <ScrollReveal>
+              <div className="flex items-center gap-2.5 mb-5">
+                <GraduationCap className="text-blue-400" size={26} />
+                <h2 className="font-display text-2xl sm:text-3xl font-bold text-white">Education</h2>
+              </div>
+            </ScrollReveal>
+
+            <div className="space-y-3">
+              {education.map((edu, index) => (
+                <ScrollReveal key={edu.degree} delay={index * 60}>
+                  <div className="bg-[#0c0d14] p-5 rounded-2xl border border-zinc-800 hover:border-rose-500/40 transition-all duration-300">
+                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                      <div>
+                        <h3 className="font-display text-lg font-semibold text-white">{edu.degree}</h3>
+                        <p className="text-blue-400 text-sm font-medium">{edu.institution}</p>
+                      </div>
+                      <div className="sm:text-right text-sm">
+                        <p className="text-zinc-400 font-mono text-xs">{edu.period}</p>
+                        <p className="text-rose-400 font-semibold mt-0.5">{edu.score}</p>
+                      </div>
+                    </div>
                   </div>
                 </ScrollReveal>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
 
-                <div className="space-y-3">
-                  {education.map((edu, index) => (
-                    <ScrollReveal key={edu.degree} delay={index * 60}>
-                      <div className="bg-[#0c0d14] p-5 rounded-2xl border border-zinc-800 hover:border-rose-500/40 transition-all duration-300">
-                        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                          <div>
-                            <h3 className="font-display text-lg font-semibold text-white">{edu.degree}</h3>
-                            <p className="text-blue-400 text-sm font-medium">{edu.institution}</p>
-                          </div>
-                          <div className="sm:text-right text-sm">
-                            <p className="text-zinc-400 font-mono text-xs">{edu.period}</p>
-                            <p className="text-rose-400 font-semibold mt-0.5">{edu.score}</p>
-                          </div>
-                        </div>
-                      </div>
-                    </ScrollReveal>
-                  ))}
+      {/* Achievements */}
+      <section id="achievements" className="relative z-10 py-12 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto">
+          <SectionHeading eyebrow="Milestones" title="Achievements" />
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {achievements.map((achievement, index) => (
+              <ScrollReveal key={achievement.title} delay={index * 65} className="h-full">
+                <div className="bg-[#0c0d14] p-6 rounded-2xl border border-zinc-800 hover:border-blue-500/50 hover:-translate-y-1 transition-all duration-300 h-full">
+                  <achievement.icon className="text-rose-400 mb-3" size={26} />
+                  <h3 className="font-display text-lg font-semibold text-white mb-2">{achievement.title}</h3>
+                  <p className="text-zinc-300 text-sm leading-relaxed">{achievement.description}</p>
                 </div>
-              </div>
-            </div>
-          </section>
-
-          {/* Achievements */}
-          <section id="achievements" className="relative z-10 py-12 px-4 sm:px-6 lg:px-8">
-            <div className="max-w-6xl mx-auto">
-              <SectionHeading eyebrow="Milestones" title="Achievements" />
-
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-                {achievements.map((achievement, index) => (
-                  <ScrollReveal key={achievement.title} delay={index * 65} className="h-full">
-                    <div className="bg-[#0c0d14] p-6 rounded-2xl border border-zinc-800 hover:border-blue-500/50 hover:-translate-y-1 transition-all duration-300 h-full">
-                      <achievement.icon className="text-rose-400 mb-3" size={26} />
-                      <h3 className="font-display text-lg font-semibold text-white mb-2">{achievement.title}</h3>
-                      <p className="text-zinc-300 text-sm leading-relaxed">{achievement.description}</p>
-                    </div>
-                  </ScrollReveal>
-                ))}
-              </div>
-            </div>
-          </section>
-        </>
-      )}
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* Compact Contact */}
       <section id="contact" className="relative z-10 py-8 sm:py-10 px-4 sm:px-6 lg:px-8">
